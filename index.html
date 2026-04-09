@@ -1,0 +1,455 @@
+import { useState } from “react”;
+
+const gold = “#C9A84C”;
+const dark = “#0f0f0f”;
+const cardBg = “#1a1a1a”;
+const borderC = “#2a2a2a”;
+
+const TABS = [“Introdução”, “Funil KPI”, “Escolas”, “Embaixadores”, “Palestras”, “Alunos & Pais”, “Diário”];
+
+function Card({ children, style }) {
+return (
+<div style={{ background: cardBg, border: `1px solid ${borderC}`, borderRadius: 12, padding: 16, marginBottom: 14, …style }}>
+{children}
+</div>
+);
+}
+
+function Stat({ label, val, color }) {
+return (
+<div style={{ background: “#111”, border: `1px solid ${borderC}`, borderRadius: 10, padding: “12px 10px”, textAlign: “center” }}>
+<div style={{ color: color || gold, fontSize: 22, fontWeight: 800 }}>{val}</div>
+<div style={{ color: “#888”, fontSize: 11, marginTop: 2 }}>{label}</div>
+</div>
+);
+}
+
+function Title({ children }) {
+return <div style={{ color: gold, fontWeight: 800, fontSize: 13, textTransform: “uppercase”, letterSpacing: 1, marginBottom: 12 }}>{children}</div>;
+}
+
+// ── INTRODUÇÃO ──────────────────────────────────────────────
+function Introducao() {
+return (
+<div>
+<Card style={{ borderColor: “#3a2a00” }}>
+<Title>Por que este sistema existe</Title>
+<p style={{ color: “#ccc”, fontSize: 13, lineHeight: 1.8, margin: 0 }}>
+Talita tem <strong style={{ color: gold }}>oratória, presença e capacidade de persuasão</strong>. São qualidades raras.
+Mas qualidade sem execução não gera resultado — gera potencial desperdiçado.<br /><br />
+O problema não é falta de talento. É falta de <strong style={{ color: gold }}>sistema</strong>.
+Ela nunca trabalhou com metas, registro e accountability. Isso é treinável —
+mas exige um ambiente onde o que não é registrado não existe,
+e o que não é entregue não é pago.
+</p>
+</Card>
+
+```
+  <Card>
+    <Title>Nova estrutura de remuneração</Title>
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 14 }}>
+      <div style={{ background: "#111", borderRadius: 10, padding: 14 }}>
+        <div style={{ color: "#aaa", fontSize: 11 }}>Base fixa</div>
+        <div style={{ color: "#fff", fontSize: 24, fontWeight: 800 }}>R$ 2.500</div>
+        <div style={{ color: "#555", fontSize: 11, marginTop: 4 }}>Exige presença, comunicação e registro diário.</div>
+      </div>
+      <div style={{ background: "#0d1f0d", border: "1px solid #2a4a2a", borderRadius: 10, padding: 14 }}>
+        <div style={{ color: "#5CB85C", fontSize: 11 }}>Bônus por performance</div>
+        <div style={{ color: gold, fontSize: 24, fontWeight: 800 }}>+ R$ 2.500</div>
+        <div style={{ color: "#555", fontSize: 11, marginTop: 4 }}>Ela decide o quanto ganha com o resultado.</div>
+      </div>
+    </div>
+    <Title>Critérios para o bônus</Title>
+    {[
+      "20 ligações/dia para escolas (mín. 5 dias/semana)",
+      "10 abordagens/dia para novos embaixadores",
+      "Relatório diário enviado ao Hux — 100% dos dias úteis",
+      "Mínimo 3 reuniões fechadas por semana",
+      "Mínimo 15 alunos ativos ao final do mês",
+    ].map((item, i) => (
+      <div key={i} style={{ color: "#ccc", fontSize: 12, padding: "6px 0", borderBottom: "1px solid #222", display: "flex", gap: 8 }}>
+        <span style={{ color: gold }}>✓</span> {item}
+      </div>
+    ))}
+  </Card>
+
+  <Card>
+    <Title>Regras não negociáveis</Title>
+    {[
+      ["📧", "Email WMA no Outlook", "Prazo: 24h após assinatura"],
+      ["💬", "Responder Hux em até 2h", "Horário comercial, seg–sex"],
+      ["📋", "Relatório diário ao Hux até 18h", "Sem relatório = atividade não contabilizada"],
+      ["📅", "Check-in semanal com Eduardo", "Toda sexta — resultado + próxima semana"],
+      ["🚫", "Sem registro = sem resultado", "Ligação não registrada não conta para bônus"],
+    ].map(([icon, t, sub], i) => (
+      <div key={i} style={{ display: "flex", gap: 10, padding: "8px 0", borderBottom: "1px solid #1a1a1a" }}>
+        <span style={{ fontSize: 16 }}>{icon}</span>
+        <div>
+          <div style={{ color: "#fff", fontWeight: 700, fontSize: 13 }}>{t}</div>
+          <div style={{ color: "#666", fontSize: 11 }}>{sub}</div>
+        </div>
+      </div>
+    ))}
+  </Card>
+</div>
+```
+
+);
+}
+
+// ── FUNIL KPI ───────────────────────────────────────────────
+function FunilKPI() {
+const [lig, setLig] = useState(20);
+const reunioes = Math.round(lig * 0.15);
+const palestras = Math.round(reunioes * 0.6);
+const alunos = palestras * 500;
+const pais = Math.round(alunos * 0.2);
+const compradores = Math.round(pais * 0.4);
+const receita = compradores * 15;
+
+const steps = [
+{ label: “Ligações feitas”, val: lig, color: “#4A90D9” },
+{ label: “Reuniões fechadas (15%)”, val: reunioes, color: “#7B68EE” },
+{ label: “Palestras realizadas (60%)”, val: palestras, color: “#E8A838” },
+{ label: “Alunos mobilizados (×500)”, val: alunos, color: “#5CB85C” },
+{ label: “Pais presentes (20%)”, val: pais, color: “#D9534F” },
+{ label: “Compraram o programa (40%)”, val: compradores, color: gold },
+];
+
+return (
+<div>
+<Card>
+<Title>Simulador — Ligações → Alunos Ativos</Title>
+<div style={{ marginBottom: 16 }}>
+<div style={{ color: “#aaa”, fontSize: 13, marginBottom: 6 }}>
+Ligações por dia: <strong style={{ color: gold }}>{lig}</strong>
+</div>
+<input type=“range” min={5} max={60} value={lig}
+onChange={e => setLig(+e.target.value)}
+style={{ width: “100%”, accentColor: gold }} />
+</div>
+{steps.map((s, i) => (
+<div key={i} style={{ background: “#111”, borderRadius: 8, padding: “10px 12px”, marginBottom: 6 }}>
+<div style={{ display: “flex”, justifyContent: “space-between”, marginBottom: 4 }}>
+<span style={{ color: “#ccc”, fontSize: 12 }}>{s.label}</span>
+<strong style={{ color: s.color }}>{s.val}</strong>
+</div>
+<div style={{ background: “#222”, borderRadius: 4, height: 5 }}>
+<div style={{
+width: `${Math.min(100, s.val / lig * 5)}%`,
+background: s.color, height: 5, borderRadius: 4, transition: “width 0.3s”
+}} />
+</div>
+</div>
+))}
+<div style={{ marginTop: 12, background: “#0d1f0d”, border: “1px solid #2a4a2a”, borderRadius: 8, padding: “12px 14px” }}>
+<span style={{ color: “#5CB85C”, fontSize: 13 }}>💰 Receita estimada: </span>
+<strong style={{ color: gold, fontSize: 18 }}>${receita.toLocaleString()}/mês</strong>
+</div>
+</Card>
+<Card>
+<Title>Leitura do funil</Title>
+<p style={{ color: “#ccc”, fontSize: 13, lineHeight: 1.8, margin: 0 }}>
+Para fechar <strong style={{ color: gold }}>5 escolas</strong> precisa de ~40 ligações.<br />
+Para ter <strong style={{ color: gold }}>40 alunos ativos</strong> precisa de 3 palestras com 500 alunos.<br />
+O funil mostra exatamente onde o esforço vai — e elimina achismo.
+</p>
+</Card>
+</div>
+);
+}
+
+// ── TABELA GENÉRICA ─────────────────────────────────────────
+function Tabela({ cols, rows, setRows }) {
+const add = () => setRows([…rows, {}]);
+const del = i => setRows(rows.filter((_, j) => j !== i));
+const set = (i, k, v) => { const r = […rows]; r[i] = { …r[i], [k]: v }; setRows(r); };
+
+return (
+<div>
+<div style={{ overflowX: “auto” }}>
+<table style={{ width: “100%”, borderCollapse: “collapse”, fontSize: 12 }}>
+<thead>
+<tr>
+{cols.map((c, i) => (
+<th key={i} style={{ background: “#111”, color: gold, padding: “8px 6px”, textAlign: “left”, borderBottom: `1px solid ${borderC}`, whiteSpace: “nowrap” }}>{c.label}</th>
+))}
+<th style={{ background: “#111”, width: 28 }} />
+</tr>
+</thead>
+<tbody>
+{rows.length === 0 && (
+<tr><td colSpan={cols.length + 1} style={{ color: “#555”, textAlign: “center”, padding: 20, fontStyle: “italic” }}>Nenhum registro. Toque em + Adicionar.</td></tr>
+)}
+{rows.map((row, ri) => (
+<tr key={ri} style={{ borderBottom: `1px solid ${borderC}` }}>
+{cols.map((c, ci) => (
+<td key={ci} style={{ padding: “4px 3px” }}>
+{c.opts ? (
+<select value={row[c.key] || “”} onChange={e => set(ri, c.key, e.target.value)}
+style={{ background: “#111”, color: “#fff”, border: `1px solid ${borderC}`, borderRadius: 4, padding: “3px 4px”, width: “100%”, fontSize: 11 }}>
+<option value="">—</option>
+{c.opts.map(o => <option key={o}>{o}</option>)}
+</select>
+) : (
+<input value={row[c.key] || “”} onChange={e => set(ri, c.key, e.target.value)}
+style={{ background: “#111”, color: “#fff”, border: `1px solid ${borderC}`, borderRadius: 4, padding: “3px 4px”, width: “100%”, fontSize: 11, minWidth: c.w || 70 }} />
+)}
+</td>
+))}
+<td style={{ textAlign: “center” }}>
+<button onClick={() => del(ri)} style={{ background: “none”, color: “#555”, border: “none”, cursor: “pointer” }}>✕</button>
+</td>
+</tr>
+))}
+</tbody>
+</table>
+</div>
+<button onClick={add} style={{ marginTop: 10, background: gold, color: dark, border: “none”, borderRadius: 6, padding: “7px 16px”, fontWeight: 700, cursor: “pointer”, fontSize: 12 }}>+ Adicionar</button>
+</div>
+);
+}
+
+// ── ESCOLAS ─────────────────────────────────────────────────
+function Escolas() {
+const [ligRows, setLigRows] = useState([]);
+const [visRows, setVisRows] = useState([]);
+
+const reunioes = ligRows.filter(r => r.resultado === “Reunião marcada”).length;
+const fechadas = ligRows.filter(r => r.resultado === “Palestra fechada”).length;
+
+const ligCols = [
+{ key: “dia”, label: “Dia”, w: 70 },
+{ key: “escola”, label: “Escola”, w: 120 },
+{ key: “telefone”, label: “Telefone”, w: 100 },
+{ key: “falou”, label: “Falou com”, w: 100 },
+{ key: “cargo”, label: “Cargo”, w: 90 },
+{ key: “resultado”, label: “Resultado”, opts: [“Não atendeu”, “Sem interesse”, “Retornar”, “Reunião marcada”, “Palestra fechada”] },
+{ key: “followup”, label: “Follow-up”, w: 80 },
+{ key: “obs”, label: “Obs.”, w: 120 },
+];
+
+const visCols = [
+{ key: “dia”, label: “Dia”, w: 70 },
+{ key: “escola”, label: “Escola”, w: 120 },
+{ key: “tipo”, label: “Tipo”, opts: [“Pública”, “Privada”] },
+{ key: “contato”, label: “Contato”, w: 100 },
+{ key: “cargo”, label: “Cargo”, w: 90 },
+{ key: “resultado”, label: “Resultado”, opts: [“Não recebeu”, “Deixou material”, “Reunião marcada”, “Palestra fechada”] },
+{ key: “followup”, label: “Follow-up”, w: 80 },
+{ key: “obs”, label: “Obs.”, w: 120 },
+];
+
+return (
+<div>
+<div style={{ display: “grid”, gridTemplateColumns: “1fr 1fr 1fr”, gap: 8, marginBottom: 14 }}>
+<Stat label="Total ligações" val={ligRows.length} color="#4A90D9" />
+<Stat label="Reuniões marcadas" val={reunioes} color="#E8A838" />
+<Stat label="Palestras fechadas" val={fechadas} color="#5CB85C" />
+</div>
+<Card>
+<Title>📞 Ligações para Escolas</Title>
+<Tabela cols={ligCols} rows={ligRows} setRows={setLigRows} />
+</Card>
+<Card>
+<Title>🚶 Visitas Presenciais (Cold Visit)</Title>
+<Tabela cols={visCols} rows={visRows} setRows={setVisRows} />
+</Card>
+</div>
+);
+}
+
+// ── EMBAIXADORES ────────────────────────────────────────────
+function Embaixadores() {
+const [prospRows, setProspRows] = useState([]);
+const [ativosRows, setAtivosRows] = useState([
+{ nome: “Mara”, status: “Performando bem” },
+{ nome: “Nery”, status: “Problema familiar” },
+{ nome: “Tatiana”, status: “Em avaliação” },
+]);
+
+const prospCols = [
+{ key: “dia”, label: “Dia”, w: 70 },
+{ key: “canal”, label: “Canal”, opts: [“LinkedIn”, “Instagram”, “WhatsApp”, “Indicação”, “Outro”] },
+{ key: “nome”, label: “Nome”, w: 110 },
+{ key: “abordagem”, label: “Abordagem”, opts: [“Mensagem”, “Ligação”, “DM”] },
+{ key: “resultado”, label: “Resultado”, opts: [“Sem resposta”, “Não interessado”, “Quer mais info”, “Reunião marcada”, “Onboarding”] },
+{ key: “followup”, label: “Follow-up”, w: 80 },
+{ key: “obs”, label: “Obs.”, w: 120 },
+];
+
+const ativosCols = [
+{ key: “nome”, label: “Nome”, w: 100 },
+{ key: “status”, label: “Status”, opts: [“Performando bem”, “Em avaliação”, “Problema familiar”, “Inativo”] },
+{ key: “meta”, label: “Meta semana”, w: 110 },
+{ key: “resultado”, label: “Resultado”, w: 110 },
+{ key: “proximo”, label: “Próximo passo”, w: 130 },
+{ key: “obs”, label: “Obs.”, w: 120 },
+];
+
+return (
+<div>
+<div style={{ display: “grid”, gridTemplateColumns: “1fr 1fr”, gap: 8, marginBottom: 14 }}>
+<Stat label="Abordagens feitas" val={prospRows.length} color="#4A90D9" />
+<Stat label=“Em onboarding” val={prospRows.filter(r => r.resultado === “Onboarding”).length} color=”#5CB85C” />
+</div>
+<Card>
+<Title>🎯 Prospecção de Novos Embaixadores</Title>
+<Tabela cols={prospCols} rows={prospRows} setRows={setProspRows} />
+</Card>
+<Card>
+<Title>👥 Embaixadores Ativos</Title>
+<Tabela cols={ativosCols} rows={ativosRows} setRows={setAtivosRows} />
+</Card>
+</div>
+);
+}
+
+// ── PALESTRAS ────────────────────────────────────────────────
+function Palestras() {
+const [rows, setRows] = useState([]);
+
+const cols = [
+{ key: “dia”, label: “Dia”, w: 70 },
+{ key: “escola”, label: “Escola”, w: 130 },
+{ key: “tipo”, label: “Tipo”, opts: [“Pública”, “Privada”] },
+{ key: “alunos”, label: “Alunos presentes”, w: 90 },
+{ key: “pais”, label: “Pais presentes”, w: 80 },
+{ key: “interessados”, label: “Interessados”, w: 80 },
+{ key: “enviados”, label: “Link pgto enviado”, w: 90 },
+{ key: “ativos”, label: “Alunos ativos”, w: 80 },
+{ key: “parceria”, label: “Parceria”, opts: [“Não”, “Em negociação”, “Fechada”] },
+{ key: “obs”, label: “Obs.”, w: 120 },
+];
+
+const totalAlunos = rows.reduce((a, r) => a + (parseInt(r.alunos) || 0), 0);
+const totalAtivos = rows.reduce((a, r) => a + (parseInt(r.ativos) || 0), 0);
+
+return (
+<div>
+<div style={{ display: “grid”, gridTemplateColumns: “1fr 1fr 1fr”, gap: 8, marginBottom: 14 }}>
+<Stat label="Palestras realizadas" val={rows.length} color="#7B68EE" />
+<Stat label="Alunos alcançados" val={totalAlunos} color="#4A90D9" />
+<Stat label="Alunos ativos gerados" val={totalAtivos} color="#5CB85C" />
+</div>
+<Card>
+<Title>🎤 Registro de Palestras</Title>
+<Tabela cols={cols} rows={rows} setRows={setRows} />
+</Card>
+</div>
+);
+}
+
+// ── ALUNOS & PAIS ────────────────────────────────────────────
+function AlunosPais() {
+const [rows, setRows] = useState([]);
+
+const cols = [
+{ key: “dia”, label: “Dia”, w: 70 },
+{ key: “escola”, label: “Escola”, w: 120 },
+{ key: “responsavel”, label: “Responsável”, w: 120 },
+{ key: “aluno”, label: “Aluno”, w: 110 },
+{ key: “contato”, label: “Contato”, w: 100 },
+{ key: “interesse”, label: “Interesse”, opts: [“Alto”, “Médio”, “Baixo”, “Não quis”] },
+{ key: “pgto”, label: “Link pgto”, opts: [“Enviado”, “Não”] },
+{ key: “status”, label: “Status”, opts: [“Pendente”, “Ativo”, “Desistiu”] },
+{ key: “plano”, label: “Plano”, opts: [“Foundation $15”, “Performance $30”, “Elite $50”, “Inner Circle $80”] },
+{ key: “obs”, label: “Obs.”, w: 120 },
+];
+
+const ativos = rows.filter(r => r.status === “Ativo”).length;
+const pgto = rows.filter(r => r.pgto === “Enviado”).length;
+const mrr = rows.filter(r => r.status === “Ativo”).reduce((a, r) => {
+const m = { “Foundation $15”: 15, “Performance $30”: 30, “Elite $50”: 50, “Inner Circle $80”: 80 };
+return a + (m[r.plano] || 0);
+}, 0);
+
+return (
+<div>
+<div style={{ display: “grid”, gridTemplateColumns: “1fr 1fr 1fr”, gap: 8, marginBottom: 14 }}>
+<Stat label="Link pgto enviado" val={pgto} color="#E8A838" />
+<Stat label="Alunos ativos" val={ativos} color="#5CB85C" />
+<Stat label=“MRR gerado” val={`$${mrr}`} color={gold} />
+</div>
+<Card>
+<Title>👨‍👩‍👧 Pipeline Pais & Alunos</Title>
+<Tabela cols={cols} rows={rows} setRows={setRows} />
+</Card>
+</div>
+);
+}
+
+// ── DIÁRIO ───────────────────────────────────────────────────
+function Diario() {
+const [rows, setRows] = useState([]);
+
+const cols = [
+{ key: “dia”, label: “Dia”, w: 70 },
+{ key: “lig_esc”, label: “Lig. Escolas”, w: 80 },
+{ key: “visitas”, label: “Visitas”, w: 70 },
+{ key: “lig_emb”, label: “Lig. Embaixadores”, w: 90 },
+{ key: “reunioes”, label: “Reuniões”, w: 70 },
+{ key: “palestras”, label: “Palestras”, w: 70 },
+{ key: “ativos”, label: “Alunos ativos”, w: 80 },
+{ key: “destaque”, label: “Destaque do dia”, w: 140 },
+{ key: “bloqueio”, label: “Bloqueio”, w: 130 },
+{ key: “proximo”, label: “Próximo passo”, w: 130 },
+{ key: “hux”, label: “Enviado ao Hux?”, opts: [“Sim”, “Não”] },
+];
+
+const enviados = rows.filter(r => r.hux === “Sim”).length;
+const totalLig = rows.reduce((a, r) => a + (parseInt(r.lig_esc) || 0), 0);
+
+return (
+<div>
+<Card style={{ borderColor: “#1a2a1a” }}>
+<Title>Regra de Ouro</Title>
+<p style={{ color: “#ccc”, fontSize: 13, lineHeight: 1.7, margin: 0 }}>
+Relatório enviado ao <strong style={{ color: gold }}>Hux até as 18h</strong>, todo dia útil.
+Sem envio = atividade <strong style={{ color: “#D9534F” }}>não contabilizada</strong> para o bônus.
+</p>
+</Card>
+<div style={{ display: “grid”, gridTemplateColumns: “1fr 1fr”, gap: 8, marginBottom: 14 }}>
+<Stat label=“Dias com relatório enviado” val={`${enviados}/${rows.length || "—"}`} color=”#5CB85C” />
+<Stat label="Total lig. escolas no período" val={totalLig} color="#4A90D9" />
+</div>
+<Card>
+<Title>📅 Resumo Diário</Title>
+<Tabela cols={cols} rows={rows} setRows={setRows} />
+</Card>
+</div>
+);
+}
+
+// ── APP ──────────────────────────────────────────────────────
+export default function App() {
+const [tab, setTab] = useState(0);
+const screens = [Introducao, FunilKPI, Escolas, Embaixadores, Palestras, AlunosPais, Diario];
+const Screen = screens[tab];
+
+return (
+<div style={{ background: dark, minHeight: “100vh”, fontFamily: “Inter, sans-serif”, color: “#fff” }}>
+<div style={{ background: “#111”, borderBottom: `1px solid ${borderC}`, padding: “12px 16px” }}>
+<div style={{ color: gold, fontWeight: 800, fontSize: 15 }}>WIN MAKERS ACADEMY</div>
+<div style={{ color: “#555”, fontSize: 11 }}>Sistema de Performance — Talita Rodrigues</div>
+</div>
+<div style={{ overflowX: “auto”, background: “#111”, borderBottom: `1px solid ${borderC}` }}>
+<div style={{ display: “flex”, padding: “0 8px”, minWidth: “max-content” }}>
+{TABS.map((t, i) => (
+<button key={i} onClick={() => setTab(i)} style={{
+background: “none”, border: “none”,
+color: tab === i ? gold : “#666”,
+padding: “10px 12px”, cursor: “pointer”,
+fontSize: 12, fontWeight: tab === i ? 700 : 400,
+borderBottom: tab === i ? `2px solid ${gold}` : “2px solid transparent”,
+whiteSpace: “nowrap”
+}}>{t}</button>
+))}
+</div>
+</div>
+<div style={{ padding: “16px 14px”, maxWidth: 860, margin: “0 auto” }}>
+<Screen />
+</div>
+</div>
+);
+}
